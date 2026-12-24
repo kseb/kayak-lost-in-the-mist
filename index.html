@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="de">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  /><title>KAYAK – Lost in the Mist</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #041424;
+      color: #f1fbff;
+      font:
+        16px system-ui,
+        sans-serif;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+    }
+    canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    button {
+      font: inherit;
+      color: inherit;
+      background: #092435ba;
+      border: 1px solid #afe6ee44;
+      border-radius: 12px;
+      cursor: pointer;
+      min-height: 46px;
+      padding: 0 18px;
+      font-weight: 600;
+      transition: 0.17s;
+    }
+    button:hover {
+      background: #215362;
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+    button:focus-visible {
+      outline: 2px solid white;
+    }
+    header,
+    footer,
+    #hud,
+    #pads {
+      position: fixed;
+      left: 5%;
+      right: 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header {
+      top: max(4%, env(safe-area-inset-top));
+      z-index: 2;
+    }
+    svg {
+      vertical-align: middle;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      width: 22px;
+      height: 22px;
+    }
+    .icon {
+      padding: 0;
+      width: 46px;
+      border-radius: 50%;
+      margin-left: 7px;
+    }
+    .brand,
+    .label,
+    footer {
+      font: bold 11px monospace;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #b1d3df;
+    }
+    .brand svg {
+      color: #60eddb;
+      width: 40px;
+      height: 32px;
+      margin-right: 12px;
+    }
+    main {
+      position: fixed;
+      left: 10%;
+      top: 49%;
+      transform: translateY(-50%);
+      width: min(420px, 39vw);
+    }
+    h1 {
+      font: 500 min(10.3vw, 112px)/1 Arial;
+      letter-spacing: 0.085em;
+      margin: 0 0 8px -0.04em;
+      display: flex;
+      align-items: center;
+    }
+    h1 span {
+      color: #7af4e0;
+      text-shadow: 0 0 32px #45e6d744;
+    }
+    .label {
+      color: #71e6d8;
+      letter-spacing: 3.3px;
+    }
+    p {
+      line-height: 1.6;
+      color: #c5dbe6;
+      font-size: 17px;
+      margin: 30px 0;
+    }
+    strong {
+      color: white;
+    }
+    nav {
+      display: flex;
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid #a8ddee33;
+      background: #02121fab;
+    }
+    nav button {
+      flex: 1;
+      background: none;
+      border: 0;
+      font-size: 14px;
+      padding: 0;
+      border-radius: 10px;
+    }
+    nav button.on {
+      background: #234454;
+      color: #96ffee;
+    }
+    button svg {
+      margin-right: 8px;
+    }
+    .icon svg {
+      margin: 0;
+    }
+    .go {
+      background: #77f2d9;
+      color: #05262d;
+      width: 100%;
+      height: 59px;
+      font-size: 18px;
+      border: 0;
+      margin: 13px 0;
+      box-shadow: 0 6px 40px #14dfc01a;
+    }
+    .go:hover {
+      background: #a1ffeb;
+    }
+    .go span:first-child {
+      float: right;
+      font-size: 25px;
+      line-height: 22px;
+    }
+    small {
+      display: block;
+      color: #a6c4d2;
+      text-align: center;
+      font-size: 13px;
+    }
+    footer {
+      bottom: 5%;
+      font-weight: 400;
+      letter-spacing: 1px;
+      text-transform: none;
+    }
+    kbd {
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid #edfaff55;
+      margin-right: 4px;
+      color: white;
+    }
+    #hud {
+      top: 4%;
+      justify-content: center;
+      gap: 26px;
+      font: bold 20px monospace;
+      pointer-events: none;
+    }
+    #pads {
+      bottom: max(3%, env(safe-area-inset-bottom));
+    }
+    #pads button {
+      height: 60px;
+      width: 32%;
+      max-width: 185px;
+      background: #062634bb;
+    }
+    dialog {
+      background: #082131f7;
+      border: 1px solid #aef8ff44;
+      color: white;
+      border-radius: 22px;
+      padding: 27px;
+      width: min(410px, 94vw);
+      text-align: center;
+      max-height: 92dvh;
+      touch-action: pan-y;
+    }
+    dialog::backdrop {
+      background: #010a15a8;
+      backdrop-filter: blur(6px);
+    }
+    dialog p {
+      margin: 12px 0;
+      font-size: 15px;
+    }
+    h2 {
+      margin: 4px 0 12px;
+    }
+    #chart {
+      position: static;
+      width: 100%;
+      height: min(32dvh, 310px);
+      border-radius: 14px;
+    }
+    #actions {
+      display: flex;
+      gap: 8px;
+    }
+    #actions button {
+      flex: 1;
+      font-size: 14px;
+      padding: 6px;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 760px) and (orientation: portrait) {
+      main {
+        left: 7%;
+        width: 86%;
+        top: auto;
+        bottom: 5%;
+        transform: none;
+      }
+      h1 {
+        font-size: min(21vw, 8vh);
+      }
+      main p {
+        font-size: 15px;
+        margin: 14px 0;
+      }
+      .label {
+        font-size: 10px;
+        letter-spacing: 2px;
+      }
+      footer,
+      .playing .brand {
+        display: none;
+      }
+      header {
+        top: 2%;
+      }
+      .playing header {
+        justify-content: end;
+      }
+      .playing #hud {
+        justify-content: start;
+        gap: 14px;
+        font-size: 17px;
+      }
+      #pads button {
+        width: 43%;
+      }
+      .go {
+        height: 50px;
+        margin: 10px 0;
+      }
+      nav button {
+        min-height: 40px;
+      }
+    }
+    @media (max-height: 570px) {
+      header {
+        top: 1%;
+      }
+      footer,
+      .brand {
+        display: none;
+      }
+      header {
+        justify-content: end;
+      }
+      main {
+        left: 5%;
+        width: 46%;
+        top: 51%;
+      }
+      h1 {
+        font-size: min(15vh, 12vw);
+      }
+      main p {
+        font-size: 14px;
+        margin: 9px 0;
+      }
+      .go {
+        height: 46px;
+        margin: 6px 0;
+      }
+      .label {
+        font-size: 9px;
+      }
+      nav button {
+        min-height: 36px;
+      }
+      #hud {
+        justify-content: start;
+      }
+    }
+    #lang {
+      font: bold 14px monospace;
+      vertical-align: middle;
+    }
+    .playing #lang {
+      display: none;
+    }
+    @media (max-width: 410px) {
+      .brand {
+        letter-spacing: 1px;
+        font-size: 10px;
+      }
+      .brand svg {
+        margin-right: 4px;
+        width: 28px;
+      }
+      .icon {
+        margin-left: 3px;
+        min-height: 40px;
+        width: 40px;
+      }
+    }
+    #credits {
+      margin-bottom: 10px;
+    }
+  </style>
+  <canvas id="sea"></canvas>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 40 30">
+        <path
+          d="M1 10Q6 4 11 10T21 10T31 10T41 10M1 16Q6 10 11 16T21 16T31 16T41 16M1 22Q6 16 11 22T21 22T31 22T41 22"
+        /></svg
+      ><span id="label0">Schärenmeer</span>
+    </div>
+    <div>
+      <button class="icon" id="lang">EN</button
+      ><button class="icon" id="sound" aria-label="Ton einschalten">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 9H7L12 5V19L7 15H3Z" />
+          <path id="speaker" d="M16 10L21 15M21 10L16 15" />
+        </svg></button
+      ><button class="icon" id="info" aria-label="Spielanleitung">?</button>
+    </div>
+  </header>
+  <main>
+    <h1 aria-label="Kayak">KA<span>Y</span>AK</h1>
+    <div class="label">Lost in the Mist</div>
+    <p>
+      Erreiche den Leuchtturm in <strong>60 Sekunden.</strong><br />Jeder
+      Paddelschlag lässt die Felsen im Nebel kurz aufleuchten.
+    </p>
+    <nav>
+      <button id="daily" class="on">
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="5" width="18" height="16" rx="3" />
+          <path d="M7 3V7M17 3V7M3 11H21M8 16H11" /></svg
+        ><span id="label1">Tagesroute</span></button
+      ><button id="random">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M3 6H6C11 6 13 18 18 18H21M18 15L21 18L18 21M3 18Q7 18 10 14M14 9Q16 6 19 6H21L18 3M21 6L18 9"
+          /></svg
+        ><span id="label2">Zufallsroute</span>
+      </button>
+    </nav>
+    <button id="go" class="go">
+      <span>→</span><span id="label3">Lospaddeln</span></button
+    ><small id="best"></small>
+  </main>
+  <footer>
+    <div>
+      <kbd>A</kbd><kbd>D</kbd> <span id="label4">Paddeln</span> &nbsp; · &nbsp; <kbd>Esc</kbd> Pause
+    </div>
+    <div>58° 54′ N &nbsp; 11° 01′ E</div>
+  </footer>
+  <div hidden id="hud"><span id="time"></span><span id="distance"></span></div>
+  <div hidden id="pads">
+    <button id="left">A · Links</button><button id="right">Rechts · D</button>
+  </div>
+  <dialog>
+    <h2></h2>
+    <canvas hidden id="chart" width="640" height="600"></canvas>
+    <p id="msg"></p>
+    <small id="credits">OpenAI Codex · GPT-6</small
+    ><button id="ok" class="go"></button>
+    <div id="actions">
+      <button id="home">Hauptmenü</button><button id="share">Teilen</button>
+    </div>
+  </dialog>
+  <script src="game.js"></script>
+</html>
