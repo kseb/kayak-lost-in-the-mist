@@ -2,6 +2,8 @@
 
 ### [🎮 Play the game](https://kseb.github.io/kayak-lost-in-the-mist/)
 
+![An orange kayak sends out echo waves that reveal rocks on the way to the lighthouse](./kayak-gameplay.jpg)
+
 A little experiment in AI-assisted game development.
 
 On Christmas Eve 2026, I asked ChatGPT (6.3 Astra) to come up with an original idea for a small browser game that could be hosted entirely on GitHub Pages.
