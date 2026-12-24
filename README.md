@@ -4,7 +4,7 @@
 
 A little experiment in AI-assisted game development.
 
-On Christmas Eve 2026, I asked ChatGPT to come up with an original idea for a small browser game that could be hosted entirely on GitHub Pages.
+On Christmas Eve 2026, I asked ChatGPT (6.3 Astra) to come up with an original idea for a small browser game that could be hosted entirely on GitHub Pages.
 
 The requirements were simple. It should be playable in under a minute, require no backend and ideally feature a game mechanic that hadn't been explored before.
 
