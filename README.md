@@ -1,23 +1,67 @@
 # KAYAK – Lost in the Mist
 
-Paddle through the skerries and reach the lighthouse in 60 seconds. Each stroke reveals nearby rocks. Alternate A and D, arrow keys or taps on either side. A left stroke turns the bow right. Coast to slow down. Escape pauses the game. Sound is optional.
+### [🎮 Play the game](https://kseb.github.io/kayak-lost-in-the-mist/)
 
-The daily route changes at midnight UTC. Random routes can be replayed and shared by seed. Records are stored locally in the browser.
+A little experiment in AI-assisted game development.
 
-## Deployment
+On Christmas Eve 2026, I asked ChatGPT to come up with an original idea for a small browser game that could be hosted entirely on GitHub Pages.
 
-The static game has no runtime dependencies. Open index.html directly or serve it over HTTP. For GitHub Pages place index.html, lake.mp3 and game.js together at the publishing root. The included JavaScript is already compiled.
+The requirements were simple. It should be playable in under a minute, require no backend and ideally feature a game mechanic that hadn't been explored before.
 
-## Development
+ChatGPT suggested navigating a kayak through a foggy Scandinavian archipelago, using the echoes of paddle strokes to reveal nearby rocks.
 
-Edit game.ts and compile with TypeScript 7 using `npx -p typescript@7 tsc -p tsconfig.json`. All artwork is drawn on Canvas. The lake ambience was generated with OpenAI Sound.
+I liked the idea, so I simply told it to build it.
 
-## Built by OpenAI Codex (GPT-6)
+**About five minutes later, I had a playable game.**
 
-Seb asked for a short original browser game that could run on GitHub Pages. OpenAI Codex, powered by GPT-6, proposed the kayak echo mechanic, wrote the TypeScript and Canvas artwork, implemented the game and ran the initial tests. OpenAI Sound generated the optional water ambience.
+The concept, implementation, procedural artwork and game physics were created by OpenAI Codex (GPT-6). Even the ambient water sounds were AI-generated using OpenAI Sound.
 
-The first playable version took **about five minutes** from project directory creation (23:04:49 CET) to the first commit (23:10:00 CET) on 24 December 2026. This interval excludes the earlier conversation, preparation, deployment and subsequent localization. A simulated paddler with advance knowledge of the gaps finished 50 test routes in an average of 35.6 seconds.
+I didn't write a single line of code.
 
-## Language
+## Gameplay
 
-German browser locales use German. All other locales default to English. The language button in the main menu saves your choice locally when browser storage is available.
+You're lost in the mist somewhere in the Swedish archipelago. A distant lighthouse is your only point of reference.
+
+You have 60 seconds to reach it.
+
+Every paddle stroke sends out a wave that briefly reveals nearby rocks. Paddle too slowly and you'll run out of time. Paddle too quickly and you might find yourself crashing into an island.
+
+## Controls
+
+| Input | Action |
+|---|---|
+| A / Left arrow | Paddle on the left |
+| D / Right arrow | Paddle on the right |
+| Esc | Pause |
+| Touch | Tap either side of the screen |
+
+## Features
+
+- Procedurally generated maps
+- Daily challenge with identical maps for everyone
+- Momentum, water currents and collision physics
+- Echo-based navigation
+- Personal best times and shareable results
+- Route visualization after each run
+- English and German localization
+- Desktop and mobile support
+- Optional ambient water sounds
+
+## Technology
+
+- TypeScript
+- HTML5 Canvas
+- LocalStorage
+- No frameworks
+- No runtime dependencies
+- No backend
+
+## Running locally
+
+Simply open `index.html` in your browser.
+
+## Why this repository exists
+
+I wanted to see how far AI could get with nothing more than a short conversation and a fairly open-ended request.
+
+This is the result.
